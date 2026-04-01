@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>meiwj - 个人简历</title>
+    <style>
+        /* ==============================
+           CSS 变量定义 (主题核心)
+           ============================== */
+        :root {
+            --bg-body: #f4f7f6;
+            --bg-sidebar: #ffffff;
+            --bg-content: #ffffff;
+            --bg-card: #f9fbfb;
+            --text-main: #2c3e50;
+            --text-muted: #606f7b;
+            --text-on-accent: #ffffff;
+            --accent-color: #3498db;
+            --accent-hover: #2980b9;
+            --border-color: #e1e8ed;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --transition: all 0.25s ease-in-out;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #121212;
+            --bg-sidebar: #1e1e1e;
+            --bg-content: #1e1e1e;
+            --bg-card: #252525;
+            --text-main: #e0e6ed;
+            --text-muted: #95a5a6;
+            --text-on-accent: #ffffff;
+            --accent-color: #5dade2;
+            --accent-hover: #85c1e9;
+            --border-color: #333333;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ==============================
+           基础重置与布局
+           ============================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .resume-wrapper {
+            display: flex;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ==============================
+           左侧边栏 (Sidebar) 样式
+           ============================== */
+        .sidebar {
+            flex: 0 0 320px;
+            background-color: var(--bg-sidebar);
+            padding: 40px 30px;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            color: var(--text-on-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 0 auto 15px auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .profile-header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .profile-header .title {
+            color: var(--text-muted);
+            margin-top: 5px;
+            font-size: 0.95em;
+        }
+
+        .sidebar-section {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            width: 16px;
+            text-align: center;
+        }
+
+        .contact-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            border: 1px solid var(--border-color);
+        }
+
+        /* ==============================
+           右侧主内容区 (Main Content) 样式
+           ============================== */
+        .main-content {
+            flex: 1;
+            background-color: var(--bg-content);
+            padding: 40px 50px;
+            transition: var(--transition);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .summary-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .summary-card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+
+        .theme-toggle-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent-color);
+            background-color: var(--bg-card);
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--border-color);
+            margin-left: 15px;
+        }
+
+        .experience-item {
+            margin-bottom: 35px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .item-title-group h3 {
+            margin: 0;
+            font-size: 1.15em;
+            font-weight: 600;
+        }
+
+        .item-subtitle {
+            color: var(--accent-color);
+            font-size: 0.9em;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .item-meta {
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 0.85em;
+        }
+
+        .item-details {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+
+        .item-details li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 15px;
+            line-height: 1.7;
+        }
+
+        .item-details li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* 突出显示重点词汇 */
+        .highlight {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.85em;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .resume-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 30px 20px;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .content-header {
+                flex-direction: column-reverse;
+                gap: 15px;
+            }
+
+            .summary-card {
+                margin-right: 0;
+            }
+
+            .theme-toggle-btn {
+                align-self: flex-end;
+            }
+
+            .item-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .item-meta {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="resume-wrapper">
+        <aside class="sidebar">
+            <div class="profile-header">
+                <div class="avatar-placeholder">梅</div>
+                <h1>梅渭甲</h1>
+                <div class="title">机器视觉 / 软件研发工程师</div>
+            </div>
+
+            <section class="sidebar-section">
+                <div class="sidebar-section-title">联系方式</div>
+                <ul class="contact-list">
+                    <li class="contact-item"><span class="contact-icon">📍</span>长沙 - 中国</li>
+                    <li class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <a href="mailto:meiweijia@gmail.com">meiweijia@gmail.com</a>
+                    </li>
+                    <li class="contact-item">
+                        <span class="contact-icon">🔗</span>
+                        <a href="https://github.com/meiweijia" target="_blank">GitHub 主页</a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="sidebar-section">
+                <div class="sidebar-section-title">核心技能栈</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">PHP / Golang</span>
+                    <span class="skill-tag">Vue.js (JS/TS)</span>
+                    <span class="skill-tag">MySQL / Redis</span>
+                    <span class="skill-tag">RabbitMQ</span>
+                    <span class="skill-tag">Docker / Kubernetes</span>
+                    <span class="skill-tag">CI/CD</span>
+                    <span class="skill-tag">机器视觉</span>
+                    <span class="skill-tag">缺陷检测</span>
+                    <span class="skill-tag">工件定位</span>
+                    <span class="skill-tag">坐标系转换</span>
+                    <span class="skill-tag">VisionMaster算法应用</span>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <div class="sidebar-section-title">开发环境</div>
+                <ul class="contact-list">
+                    <li class="contact-item"><span class="contact-icon">💻</span>ArchLinux</li>
+                    <li class="contact-item"><span class="contact-icon">🖥️</span>双屏高效工作流</li>
+                </ul>
+            </section>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div class="summary-card">
+                    <p>
+                        具备丰富的软件研发与工业自动化落地经验的复合型工程师。早期深耕 Web 全栈开发，熟练掌握 <strong>Laravel 与 Vue
+                            生态系统</strong>，具备坚实的系统架构与高并发处理能力。目前深耕<strong>机器视觉与工业控制领域</strong>，专注于产线视觉引导系统的开发，擅长表面缺陷检测、工件高精度定位及坐标系标定转换。
+                    </p>
+                </div>
+                <button class="theme-toggle-btn" id="themeToggle" onclick="handleThemeToggle()">🌓 切换主题</button>
+            </header>
+
+            <section class="content-section">
+                <h2 class="section-title">工作经历</h2>
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div class="item-title-group">
+                            <h3>长沙市研成电子科技发展有限公司</h3>
+                            <div class="item-subtitle">机器视觉工程师</div>
+                        </div>
+                        <div class="item-meta">
+                            <div>2024年 12月 - 至今</div>
+                            <div>长沙</div>
+                        </div>
+                    </div>
+                    <ul class="item-details">
+                        <li><span class="highlight">视觉方案设计与 VM 平台应用：</span> 聚焦于汽车电机零部件（定子、转子等）产线的视觉应用。熟练使用海康
+                            VisionMaster (VM) 客户端搭建视觉工程，灵活组合视觉算子解决现场复杂工况，并具备使用 C# 结合 VM SDK 进行上位机二次开发的能力，以满足非标定制化业务逻辑。
+                        </li>
+                        <li><span class="highlight">高精度尺寸测量与缺陷检测：</span> 主导零部件的精密尺寸检测与质量管控。通过主导相机、镜头及光源的选型与打光方案验证，结合 VM
+                            平台算法，实现针对特定零部件特征的高精度尺寸测量（精度达 0.01mm 级别），有效降低产线漏检与误判率。</li>
+                        <li><span class="highlight">机器人视觉引导与坐标系标定：</span>
+                            负责产线物料的上下料定位及关键焊接点的引导定位。熟练掌握图像坐标系与机械手物理坐标系的转换原理，独立完成视觉系统与 KUKA 机械手的高精度手眼标定（Hand-Eye
+                            Calibration），准确引导自动化设备执行抓取与对位动作。</li>
+                        <li><span class="highlight">工业通讯与底层硬件集成：</span> 负责视觉上位机与底层控制系统（如西门子 PLC、KUKA 控制柜）的通讯集成。熟练配置
+                            TCP/IP 等工业通讯协议，确保视觉检测结果与坐标数据能够低延迟、稳定地传输至下位机，实现视觉引导与机械动作的无缝协同。</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div class="item-title-group">
+                            <h3>深圳市微微玛科技有限公司</h3>
+                            <div class="item-subtitle">全栈开发工程师</div>
+                        </div>
+                        <div class="item-meta">
+                            <div>2020年 7月 - 2024年 11月</div>
+                            <div>深圳</div>
+                        </div>
+                    </div>
+                    <ul class="item-details">
+                        <li><span class="highlight">企业级系统架构设计：</span> 作为核心开发人员，主导构建了公司内部的生产数据管理及 ERP 系统。采用
+                            <strong>前后端分离架构 (Laravel + Vue.js)</strong>，从零到一完成了系统核心模块的数据库建模（MySQL）与 API 设计。
+                        </li>
+                        <li><span class="highlight">性能优化与高并发处理：</span> 针对系统中的多表复杂关联查询及大规模报表导出等性能瓶颈，引入了 <strong>Redis
+                                缓存机制</strong> 并重构了底层 SQL。通过 Laravel Jobs 与队列系统实现了耗时任务的异步处理，使系统整体响应速度提升超过 60%。</li>
+                        <li><span class="highlight">前端工程化与组件库建设：</span> 使用 Vue
+                            生态搭建前端单页应用（SPA），封装了多套高复用性的业务组件（如动态表单生成器、定制化数据看板），极大提升了业务团队的后续迭代效率。</li>
+                        <li><span class="highlight">工程质量与规范推行：</span> 参与制定团队开发规范，推行严格的类型提示约束与 Code Review 机制。构建基于 Docker
+                            的标准化开发环境，有效解决了“在我的机器上能跑”的环境差异痛点。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 class="section-title">生活与爱好</h2>
+                <div class="summary-card"
+                    style="margin-right: 0; background-color: transparent; border: none; padding: 0;">
+                    <ul class="item-details" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <li><strong>运动与户外：</strong> 享受独自露营的宁静，坚持规律跑步提升心肺耐力；资深足球迷及 F1 赛车迷（钟情 V10 时代）。</li>
+                        <li><strong>物理与星空：</strong> 保持对未知世界的好奇，喜欢阅读量子力学与相对论等物理科普；闲暇时常通过 SpaceEngine 探索宇宙。</li>
+                        <li><strong>历史与人文：</strong> 喜欢阅读和钻研，对中国历史演进与传统神话故事有着浓厚的兴趣。</li>
+                        <li><strong>美食与烹饪：</strong> 热爱生活与厨房的烟火气，日常喜欢自己做饭，尤其享受制作地道湘菜的过程。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <footer>
+                <p>&copy; <span id="currentYear"></span> meiwj. Powered by pure HTML/CSS/JS.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        /**
+         * 初始化页面主题和年份配置
+         * 包含对本地存储和系统暗色偏好的检测及容错处理
+         * @returns {void}
+         */
+        function initResumePage() {
+            try {
+                // 设置页脚当前年份
+                const yearEl = document.getElementById('currentYear');
+                if (yearEl) {
+                    yearEl.textContent = new Date().getFullYear().toString();
+                }
+
+                // 获取本地持久化主题
+                const savedTheme = localStorage.getItem('theme');
+                // 检测操作系统是否开启了暗色模式偏好
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+                // 应用主题逻辑：本地存储 > 系统偏好 > 默认亮色
+                const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', initialTheme);
+            } catch (error) {
+                console.warn('页面初始化异常 (可能因隐私模式限制):', error);
+            }
+        }
+
+        /**
+         * 处理主题切换按钮的点击事件
+         * 负责 DOM 属性切换与状态持久化
+         * @returns {void}
+         */
+        function handleThemeToggle() {
+            try {
+                const docEl = document.documentElement;
+                const currentTheme = docEl.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+                // 切换 HTML 标签的 data-theme 属性以驱动 CSS 变量更新
+                docEl.setAttribute('data-theme', newTheme);
+
+                // 保存用户的选择到本地存储
+                localStorage.setItem('theme', newTheme);
+            } catch (error) {
+                console.error('主题状态保存失败:', error);
+            }
+        }
+
+        // 监听 DOM 加载完成事件并执行初始化
+        document.addEventListener('DOMContentLoaded', initResumePage);
+    </script>
+
+</body>
+
+</html>
